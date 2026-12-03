@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teddy Stevens</title>
+<meta name="description" content="Eleanor (Teddy) Stevens, mechatronics engineer. Actuators, wearable and assistive robots, prosthetics and exoskeletons.">
+<meta property="og:title" content="Teddy Stevens, mechatronics engineer">
+<meta property="og:description" content="Actuators, prostheses and exoskeletons, from the mechanism through the controls to tested hardware.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5a4a86">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235a4a86'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23fff'%3ETS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal engineering portfolio: confident, specific, warm
+   IDEA   a hardware build sheet; each project carries a riveted motor nameplate of its measured specs
+   PICTURE the U-Build amputee trials clip, mounted on a calm violet field
+   COLOUR calm violet #5a4a86 for the hero and contact fields, pure white ground, deep violet ink, pale lavender plates
+   TYPE   Archivo throughout: expanded 800 for names and titles, normal width for reading
+   LAYOUT name across the top, pitch beside the clip; projects as full-width case studies, each a different shape */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13111a);
+--ink:light-dark(#221b30,#ece9f4);
+--soft:light-dark(#5d5470,#b6aec8);
+--accent:light-dark(#5f4b94,#b7a5e8);
+--band:light-dark(#5a4a86,#2f2848);
+--tint:light-dark(#f2eff8,#1e1a2a);
+--line:light-dark(#ddd6ea,#363049);
+--bar:light-dark(#d4cee0,#403a52);
+--rivet:light-dark(#b4a8cc,#5b5178)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{margin:0;font-stretch:125%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 .9em}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px max(5vw,16px);background:var(--band);color:#fff}
+.nav a{color:#fff;text-decoration:none;font-weight:600}
+.brand{font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+.nav nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.nav nav a:hover{text-decoration:underline}
+.nav .pill{border:1.5px solid #fff;border-radius:999px;padding:6px 16px}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+
+.hero{background:var(--band);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(56px,11.5vw,168px);font-weight:800;line-height:.92;letter-spacing:-.035em;margin:0 0 clamp(24px,3vw,44px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:clamp(19px,1.7vw,23px);line-height:1.45;font-weight:500}
+.proof{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.proof li{padding-left:22px;position:relative;font-size:16px}
+.proof li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.avail{font-size:16px;opacity:.95}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#4b3b78;font-weight:700;text-decoration:none;border:1.5px solid #fff}
+.btn.ghost{background:transparent;color:#fff}
+.btn:hover{background:#221b30;border-color:#221b30;color:#fff}
+.mount{margin:0;background:#fff;border-radius:12px;overflow:hidden;position:relative}
+.hero-media video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero-media figcaption{padding:10px 16px;font-size:14px;color:#221b30;border-top:1px solid #ddd6ea}
+
+.work-head{padding-bottom:0}
+.work-head h2,.sec h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.index{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.index a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.index a:hover{border-color:var(--accent);color:var(--accent)}
+
+.proj{border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.ph h3{font-size:clamp(32px,4vw,48px);font-weight:800}
+.one{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:62ch;margin:14px 0 24px}
+.plate{--n:5;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0 0 28px;padding:16px 22px;border-radius:8px;border:1px solid var(--line);
+background-color:var(--tint);background-image:radial-gradient(circle,var(--rivet) 0 3px,transparent 3.6px),radial-gradient(circle,var(--rivet) 0 3px,transparent 3.6px),radial-gradient(circle,var(--rivet) 0 3px,transparent 3.6px),radial-gradient(circle,var(--rivet) 0 3px,transparent 3.6px);background-size:18px 18px;background-repeat:no-repeat;background-position:2px 2px,calc(100% - 2px) 2px,2px calc(100% - 2px),calc(100% - 2px) calc(100% - 2px)}
+.plate div{padding:4px 16px;border-left:1px solid var(--line)}
+.plate div:first-child{border-left:0;padding-left:6px}
+.plate dt{font-size:13px;color:var(--soft)}
+.plate dd{margin:2px 0 0;font-size:clamp(19px,2vw,26px);font-weight:750;font-stretch:112%;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.media{display:grid;gap:14px;margin-bottom:32px}
+.media .mount{border:1px solid var(--line)}
+.media .mount img,.media .mount video{width:100%;height:100%;object-fit:contain}
+.m-ubuild{grid-template-columns:minmax(0,4fr) minmax(0,5fr);height:clamp(300px,36vw,460px)}
+.m-jump{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(280px,32vw,420px)}
+.m-led{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:repeat(3,minmax(0,1fr));height:clamp(380px,40vw,520px)}
+.m-led .big{grid-row:1/4}
+.m-led .sm img,.m-led .big img{object-fit:cover}
+.match{margin:-14px 0 32px;border:1px solid var(--line)}
+.match video{width:100%;aspect-ratio:16/7;object-fit:cover;background:#111}
+.match figcaption{padding:10px 16px;font-size:14px;color:#221b30;border-top:1px solid #ddd6ea}
+.sub{margin-top:clamp(40px,5vw,64px)}
+.plate+.sub{margin-top:8px}
+h4.st{font-size:clamp(22px,2.4vw,28px);font-weight:800;margin-bottom:16px}
+.reqs{margin:0 0 18px;padding-left:20px;display:grid;gap:8px;max-width:68ch}
+.wide{max-width:75ch}
+.m-mcpea{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
+.m-mcpea .plot img{width:100%;height:auto;object-fit:contain;background:#fff;padding:8px 6px 0}
+.m-mh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(380px,46vw,600px)}
+.lt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:32px}
+.lt .mount{border:1px solid var(--line)}
+.lt video{width:100%;aspect-ratio:3/2;object-fit:cover;background:#111}
+.lt figcaption{padding:10px 16px;font-size:14px;color:#221b30;border-top:1px solid #ddd6ea}
+.wa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;aspect-ratio:16/10;margin-bottom:16px}
+.pair .wa .mount{border:1px solid var(--line);margin:0}
+.wa .tall{grid-row:1/3}
+.pair .wa .mount img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.pair .wa .cad img{object-fit:contain;background:#fff}
+.m-mh .cover img{object-fit:cover}
+.m-mh .cad{background:#dcdcdc}
+.m-mhgal{grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(240px,26vw,340px)}
+.sidefig{border:1px solid var(--line);margin:0 0 26px}
+.sidefig img{width:100%;height:clamp(380px,42vw,540px);object-fit:contain;background:#fff}
+.sidefig figcaption{padding:10px 16px;font-size:14px;color:#221b30;border-top:1px solid #ddd6ea}
+.m-mhgal .cover img{object-fit:cover}
+.m-mcpea .mount svg{width:100%;height:auto;display:block;padding:8px 6px 0}
+.m-mcpea figcaption{padding:10px 16px;font-size:14px;color:#221b30;border-top:1px solid #ddd6ea}
+.side h4{margin:0 0 6px}
+.m-stand{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(300px,32vw,440px);max-width:760px}
+.m-stand .cover img{object-fit:cover}
+.m-exo{grid-template-columns:minmax(0,62fr) minmax(0,75fr) minmax(0,47fr);height:clamp(320px,34vw,470px)}
+.m-exo .cover img{object-fit:cover}
+.hm{margin:0 0 28px;border:1px solid var(--line)}
+.hsc{overflow-x:auto}
+.hm img{width:100%}
+.hm figcaption{padding:10px 16px;font-size:14px;color:#221b30;border-top:1px solid #ddd6ea}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 18px}
+.tbl th{text-align:left;font-size:14px;font-weight:700;color:var(--soft);border-bottom:1.5px solid var(--ink);padding:6px 10px 6px 0}
+.tbl td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top;line-height:1.4}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.pair .mount{border:1px solid var(--line);margin-bottom:16px}
+.pair .mount img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff}
+.chip{position:absolute;left:10px;bottom:10px;background:#fff;color:#221b30;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.mount .chip{box-shadow:0 0 0 1px #ddd6ea}
+
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:start}
+.split h4,.cols h4{font-size:17px;font-stretch:100%;letter-spacing:0;font-weight:750;margin:0 0 6px}
+.blk{margin-bottom:22px;max-width:68ch}
+.side{position:sticky;top:92px}
+.result{font-size:18px;line-height:1.5;border-left:3px solid var(--accent);padding-left:16px;margin-bottom:26px}
+.credit{font-size:15px;color:var(--soft);margin-top:8px}
+.credit a{font-weight:600}
+
+.chart h4{font-size:17px;font-stretch:100%;letter-spacing:0;font-weight:750;margin-bottom:12px}
+.rows{display:grid;gap:6px}
+.r{display:grid;grid-template-columns:minmax(8.5em,11em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.r .lab{line-height:1.25}
+.r .trk{position:relative;height:22px}
+.r .fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.r.hi .fill{background:var(--accent)}
+.r.hi .lab{font-weight:700}
+.r .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tgt .trk::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--t);border-left:2px dashed var(--ink);opacity:.7}
+.tgt-lab{display:grid;grid-template-columns:minmax(8.5em,11em) minmax(0,1fr) 4.6em;gap:10px;font-size:13px;color:var(--soft);margin-bottom:4px}
+.tgt-lab span{position:relative}
+.tgt-lab b{position:absolute;left:var(--t);transform:translateX(calc(-100% - 8px));white-space:nowrap;font-weight:600}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+
+.also{margin-top:8px;font-size:16px}
+
+.more .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);padding:28px 0;border-top:1px solid var(--line)}
+.more .row:first-of-type{margin-top:24px}
+.more h3{font-size:clamp(22px,2.2vw,28px);font-weight:800}
+.meta{font-size:15px;color:var(--soft);margin-top:8px}
+.rv-fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:start;margin-top:6px}
+.rv-fig .reqs{margin:0;font-size:16px}
+.rv-fig img{width:100%;background:#fff}
+.rv-fig .mount{border:1px solid var(--line)}
+.rv-fig figcaption{font-size:13px;color:#5d5470;padding:6px 10px}
+
+.about .split{margin-top:24px}
+.facts{display:grid;gap:18px;font-size:16px}
+.facts h4{font-size:15px;font-stretch:100%;letter-spacing:0;color:var(--soft);font-weight:600;margin-bottom:4px}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.skills div{padding:18px 20px;border-left:1px solid var(--line)}
+.skills div:first-child{border-left:0}
+.skills h4{font-size:17px;font-stretch:100%;letter-spacing:0;font-weight:750;margin-bottom:8px}
+.skills p{font-size:15px;margin:0;color:var(--soft)}
+
+.contact{background:var(--band);color:#fff}
+.contact h2{font-size:clamp(40px,6vw,76px);font-weight:800}
+.contact p{font-size:19px;max-width:56ch;margin-top:18px}
+.foot{padding:18px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:900px){
+.lt{grid-template-columns:minmax(0,1fr)}
+.m-mhgal{grid-template-columns:minmax(0,1fr);height:auto}
+.m-mhgal .mount{height:min(80vw,360px)}
+.m-mcpea{grid-template-columns:minmax(0,1fr)}
+.hero-grid,.split{grid-template-columns:minmax(0,1fr)}
+.side{position:static}
+.pair{grid-template-columns:minmax(0,1fr)}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skills div:nth-child(3){border-left:0}
+.skills div:nth-child(n+3){border-top:1px solid var(--line)}
+.plate{display:flex;flex-wrap:wrap;gap:12px 0}
+.plate div{flex:1 1 9.5em;border-left:0;padding:4px 6px}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.plate{padding:14px 16px}
+.plate div{flex-basis:40%}
+.m-ubuild,.m-jump{grid-template-columns:minmax(0,1fr);height:auto}
+.m-ubuild .mount,.m-jump .mount{height:min(90vw,420px)}
+.m-led{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}
+.m-led .big{grid-row:auto;height:min(80vw,380px)}
+.m-led .sm{height:min(42vw,200px)}
+.more .row{grid-template-columns:minmax(0,1fr);gap:10px}
+.rv-fig{grid-template-columns:minmax(0,1fr)}
+.hm img{width:860px;max-width:none}
+.m-mcpea .hsc svg{width:600px;max-width:none}
+.m-mh{grid-template-columns:minmax(0,1fr);height:auto}
+.m-mh .mount{height:min(100vw,460px)}
+.m-exo{grid-template-columns:minmax(0,1fr);height:auto}
+.m-exo .mount{height:min(110vw,460px)}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+.stack td::before{content:attr(data-l);font-weight:700;color:var(--soft);text-align:left;flex:none}
+.skills{grid-template-columns:minmax(0,1fr)}
+.skills div{border-left:0!important;border-top:1px solid var(--line)}
+.skills div:first-child{border-top:0}
+.r,.tgt-lab{grid-template-columns:minmax(7.5em,9em) minmax(0,1fr) 4.2em;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">Teddy Stevens</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="pill" href="resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <h1>Teddy Stevens</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lede">Mechatronics engineer finishing an M.S. in Robotics at the University of Utah. I design actuators and the robots built around them, from the mechanism through the controls to hardware people can walk on.</p>
+        <ul class="proof">
+          <li>Co-designed the U-Build Bionic Knee, winner of the 2024 NIH DEBUT Rehabilitative and Assistive Technologies Prize</li>
+          <li>Mechatronics research intern, Shirley Ryan AbilityLab, summer 2026</li>
+          <li>M.S. thesis on the MC-PEA, an actuator that holds its load with the motor off</li>
+        </ul>
+        <p class="avail">Looking for full-time roles in assistive, industrial and humanoid robotics. Available spring through summer 2027, flexible on start date.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:eleanor.stevens003@gmail.com">Email me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/eleanor-rose-stevens-uofu/">LinkedIn</a>
+        </div>
+      </div>
+      <figure class="mount hero-media">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/ubuild-walk.jpg" aria-label="An above-knee amputee walking, standing up from a chair and climbing stairs on the U-Build Bionic Knee">
+          <source src="assets/ubuild-walk.mp4" type="video/mp4">
+        </video>
+        <figcaption>U-Build Bionic Knee trials: level walking, sit-to-stand and stair ascent.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<main id="work">
+  <section class="band work-head">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <ul class="index">
+        <li><a href="#mcpea">MC-PEA and MAGHAUL</a></li>
+        <li><a href="#ubuild">U-Build Bionic Knee</a></li>
+        <li><a href="#sralab">Shirley Ryan AbilityLab</a></li>
+        <li><a href="#jumper">Five-bar jumping robot</a></li>
+        <li><a href="#elephant">LED Elephant</a></li>
+        <li><a href="#more">Other projects</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <article class="band proj" id="mcpea">
+    <div class="wrap">
+      <header class="ph">
+        <h3>MC-PEA actuator and MAGHAUL</h3>
+        <p class="one">My M.S. thesis. The MC-PEA pairs a motor with a magnetic torque coupler, so it holds its load with the motor off. I lead the controller for MAGHAUL, a rope-haul assist for search and rescue built on it, and help with its CAD and machine-shop drawings.</p>
+      </header>
+      <dl class="plate" style="--n:5">
+        <div><dt>Held before cogging</dt><dd>290.9 lb</dd></div>
+        <div><dt>Spec load</dt><dd>250 lb</dd></div>
+        <div><dt>Power to hold</dt><dd>0 W</dd></div>
+        <div><dt>Pulley FEA safety factor</dt><dd>9</dd></div>
+        <div><dt>Field prototype hold</dt><dd>100 lb</dd></div>
+      </dl>
+      <div class="media m-mh">
+        <figure class="mount cover"><img src="assets/mh-proto.jpg" alt="The current MAGHAUL prototype clamped to a bench: rope wrapped five times around the capstan, a cam lever on top, and the motor in an aluminum housing"><span class="chip">Current Prototype</span></figure>
+        <figure class="mount cad"><img src="assets/mh-proto-cad.jpg" alt="SolidWorks render of the current prototype standing upright: capstan with rope wraps on top, mounting plate with eye bolts, coupler housing, and the cylindrical motor housing below"><span class="chip">Current Prototype, CAD</span></figure>
+      </div>
+      <div class="lt">
+        <figure class="mount"><video autoplay muted loop playsinline preload="metadata" poster="assets/mh-loadtest.jpg" aria-label="Load test: a teammate lies in a rescue litter hung from the 250 lb benchtop while weight plates are added, until the coupler cogs and the litter drops to the floor"><source src="assets/mh-loadtest.mp4" type="video/mp4"></video><figcaption>First 64 s at 4&times; speed, then real time. The clip ends as the coupler cogs and the litter drops.</figcaption></figure>
+        <div>
+          <h4 class="st">Load test: a person in a rescue litter</h4>
+          <p class="blk">We hung a rescue litter with a teammate in it from the 250 lb benchtop, then added weight plates one at a time. At 290.9 lb, 16% past the 250 lb spec, the coupler cogged and the litter dropped to the floor.</p>
+          <p class="blk">That is the designed overload behavior: past its peak torque, the coupler slips to its next holding position instead of breaking.</p>
+        </div>
+      </div>
+      <div class="media m-mcpea">
+        <figure class="mount"><div class="hsc"><svg viewBox="0 0 710 345" role="img" aria-labelledby="mcpeaSchT" xmlns="http://www.w3.org/2000/svg"><title id="mcpeaSchT">The magnetic torque coupler. End view: an outer ring of eight alternating north and south magnets is fixed to the frame, and an inner ring of eight magnets turns with the shaft; opposite poles line up at four stable positions. Side view: motor, gears, coupler and pulley share one output shaft, so the coupler torque adds to the motor torque; the rope from the pulley carries the load.</title><text x="165" y="30" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="800" fill="#221b30">End View</text><line x1="115" y1="296" x2="115" y2="326" stroke="#221b30" stroke-width="2"/><line x1="215" y1="296" x2="215" y2="326" stroke="#221b30" stroke-width="2"/><line x1="70" y1="326" x2="262" y2="326" stroke="#221b30" stroke-width="2"/><line x1="75" y1="326" x2="66" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="86" y1="326" x2="77" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="97" y1="326" x2="88" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="108" y1="326" x2="99" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="119" y1="326" x2="110" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="130" y1="326" x2="121" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="141" y1="326" x2="132" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="152" y1="326" x2="143" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="163" y1="326" x2="154" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="174" y1="326" x2="165" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="185" y1="326" x2="176" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="196" y1="326" x2="187" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="207" y1="326" x2="198" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="218" y1="326" x2="209" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="229" y1="326" x2="220" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="240" y1="326" x2="231" y2="335" stroke="#5d5470" stroke-width="1.2"/><line x1="251" y1="326" x2="242" y2="335" stroke="#5d5470" stroke-width="1.2"/><text x="272" y="331" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="12.5" fill="#5d5470">Frame</text><circle cx="165" cy="196" r="112" fill="#f2eff8" stroke="#221b30" stroke-width="2"/><path d="M124.4,98.1 A106,106 0 0 1 205.6,98.1 L197.1,118.4 A84,84 0 0 0 132.9,118.4 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="165.0" y="101.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><path d="M135.2,123.9 A78,78 0 0 1 194.8,123.9 L186.4,144.3 A56,56 0 0 0 143.6,144.3 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="165.0" y="129.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M205.6,98.1 A106,106 0 0 1 262.9,155.4 L242.6,163.9 A84,84 0 0 0 197.1,118.4 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="232.2" y="128.8" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M194.8,123.9 A78,78 0 0 1 237.1,166.2 L216.7,174.6 A56,56 0 0 0 186.4,144.3 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="212.4" y="148.6" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><path d="M262.9,155.4 A106,106 0 0 1 262.9,236.6 L242.6,228.1 A84,84 0 0 0 242.6,163.9 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="260.0" y="196.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><path d="M237.1,166.2 A78,78 0 0 1 237.1,225.8 L216.7,217.4 A56,56 0 0 0 216.7,174.6 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="232.0" y="196.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M262.9,236.6 A106,106 0 0 1 205.6,293.9 L197.1,273.6 A84,84 0 0 0 242.6,228.1 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="232.2" y="263.2" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M237.1,225.8 A78,78 0 0 1 194.8,268.1 L186.4,247.7 A56,56 0 0 0 216.7,217.4 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="212.4" y="243.4" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><path d="M205.6,293.9 A106,106 0 0 1 124.4,293.9 L132.9,273.6 A84,84 0 0 0 197.1,273.6 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="165.0" y="291.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><path d="M194.8,268.1 A78,78 0 0 1 135.2,268.1 L143.6,247.7 A56,56 0 0 0 186.4,247.7 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="165.0" y="263.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M124.4,293.9 A106,106 0 0 1 67.1,236.6 L87.4,228.1 A84,84 0 0 0 132.9,273.6 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="97.8" y="263.2" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M135.2,268.1 A78,78 0 0 1 92.9,225.8 L113.3,217.4 A56,56 0 0 0 143.6,247.7 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="117.6" y="243.4" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><path d="M67.1,236.6 A106,106 0 0 1 67.1,155.4 L87.4,163.9 A84,84 0 0 0 87.4,228.1 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="70.0" y="196.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><path d="M92.9,225.8 A78,78 0 0 1 92.9,166.2 L113.3,174.6 A56,56 0 0 0 113.3,217.4 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="98.0" y="196.0" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M67.1,155.4 A106,106 0 0 1 124.4,98.1 L132.9,118.4 A84,84 0 0 0 87.4,163.9 Z" fill="#3f3466" stroke="#fff" stroke-width="1.2"/><text x="97.8" y="128.8" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">S</text><path d="M92.9,166.2 A78,78 0 0 1 135.2,123.9 L143.6,144.3 A56,56 0 0 0 113.3,174.6 Z" fill="#6c5ba7" stroke="#fff" stroke-width="1.2"/><text x="117.6" y="148.6" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">N</text><circle cx="165" cy="196" r="81" fill="none" stroke="#fff" stroke-width="4"/><circle cx="165" cy="196" r="55" fill="#e9e5f2" stroke="#221b30" stroke-width="1.2"/><circle cx="165" cy="196" r="12" fill="#221b30"/><path d="M197.6,211.2 A36,36 0 0 1 132.4,211.2" fill="none" stroke="#6c5ba7" stroke-width="2.5"/><polygon points="128.1,202.2 136.9,209.1 127.8,213.3" fill="#6c5ba7"/><line x1="58" y1="84" x2="97.8" y2="128.8" stroke="#5d5470" stroke-width="1.2"/><text x="8" y="62" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#221b30">Outer Ring</text><text x="8" y="78" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="12.5" fill="#5d5470">Fixed to Frame</text><line x1="262" y1="84" x2="212.4" y2="148.6" stroke="#5d5470" stroke-width="1.2"/><text x="232" y="62" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#221b30">Inner Ring</text><text x="232" y="78" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="12.5" fill="#5d5470">Turns With Shaft</text><line x1="348" y1="20" x2="348" y2="340" stroke="#ddd6ea" stroke-width="1.5"/><text x="528" y="30" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="800" fill="#221b30">Side View</text><text x="528" y="62" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="700" fill="#221b30">τ<tspan font-size="11" dy="4">out</tspan><tspan dy="-4"> = τ</tspan><tspan font-size="11" dy="4">motor</tspan><tspan dy="-4"> + τ</tspan><tspan font-size="11" dy="4">coupler</tspan></text><line x1="430" y1="180" x2="630" y2="180" stroke="#221b30" stroke-width="6" stroke-linecap="round"/><rect x="362" y="140" width="70" height="80" rx="8" fill="#f2eff8" stroke="#221b30" stroke-width="2"/><text x="397" y="185" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="14" font-weight="700" fill="#221b30">Motor</text><rect x="446" y="158" width="44" height="44" rx="6" fill="#fff" stroke="#221b30" stroke-width="2"/><text x="468" y="184" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#221b30">Gears</text><rect x="508" y="128" width="68" height="104" rx="6" fill="#f2eff8" stroke="#221b30" stroke-width="2"/><rect x="514.0" y="134" width="14.0" height="12" fill="#6c5ba7"/><rect x="514.0" y="214" width="14.0" height="12" fill="#6c5ba7"/><rect x="528.0" y="134" width="14.0" height="12" fill="#3f3466"/><rect x="528.0" y="214" width="14.0" height="12" fill="#3f3466"/><rect x="542.0" y="134" width="14.0" height="12" fill="#6c5ba7"/><rect x="542.0" y="214" width="14.0" height="12" fill="#6c5ba7"/><rect x="556.0" y="134" width="14.0" height="12" fill="#3f3466"/><rect x="556.0" y="214" width="14.0" height="12" fill="#3f3466"/><rect x="520" y="152" width="44" height="56" rx="4" fill="#e9e5f2" stroke="#221b30" stroke-width="1.2"/><rect x="522.0" y="154" width="10.0" height="10" fill="#3f3466"/><rect x="522.0" y="194" width="10.0" height="10" fill="#3f3466"/><rect x="532.0" y="154" width="10.0" height="10" fill="#6c5ba7"/><rect x="532.0" y="194" width="10.0" height="10" fill="#6c5ba7"/><rect x="542.0" y="154" width="10.0" height="10" fill="#3f3466"/><rect x="542.0" y="194" width="10.0" height="10" fill="#3f3466"/><rect x="552.0" y="154" width="10.0" height="10" fill="#6c5ba7"/><rect x="552.0" y="194" width="10.0" height="10" fill="#6c5ba7"/><line x1="520" y1="180" x2="564" y2="180" stroke="#221b30" stroke-width="6"/><text x="542.0" y="116" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#221b30">Coupler</text><circle cx="640" cy="180" r="30" fill="#f2eff8" stroke="#221b30" stroke-width="2"/><circle cx="640" cy="180" r="5" fill="#221b30"/><text x="640" y="136" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#221b30">Pulley</text><line x1="670" y1="180" x2="670" y2="268" stroke="#6c5ba7" stroke-width="3"/><rect x="644" y="268" width="52" height="36" rx="5" fill="#221b30"/><text x="670" y="291" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#fff">Load</text><text x="680" y="226" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="12" fill="#5d5470" transform="rotate(90 680 226)">Rope</text><line x1="378" y1="220" x2="378" y2="296" stroke="#221b30" stroke-width="2"/><line x1="416" y1="220" x2="416" y2="296" stroke="#221b30" stroke-width="2"/><line x1="524" y1="232" x2="524" y2="296" stroke="#221b30" stroke-width="2"/><line x1="560" y1="232" x2="560" y2="296" stroke="#221b30" stroke-width="2"/><line x1="362" y1="296" x2="592" y2="296" stroke="#221b30" stroke-width="2"/><line x1="367" y1="296" x2="358" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="378" y1="296" x2="369" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="389" y1="296" x2="380" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="400" y1="296" x2="391" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="411" y1="296" x2="402" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="422" y1="296" x2="413" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="433" y1="296" x2="424" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="444" y1="296" x2="435" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="455" y1="296" x2="446" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="466" y1="296" x2="457" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="477" y1="296" x2="468" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="488" y1="296" x2="479" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="499" y1="296" x2="490" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="510" y1="296" x2="501" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="521" y1="296" x2="512" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="532" y1="296" x2="523" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="543" y1="296" x2="534" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="554" y1="296" x2="545" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="565" y1="296" x2="556" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="576" y1="296" x2="567" y2="305" stroke="#5d5470" stroke-width="1.2"/><line x1="587" y1="296" x2="578" y2="305" stroke="#5d5470" stroke-width="1.2"/><text x="477" y="326" text-anchor="middle" font-family="Archivo,Helvetica Neue,Arial,sans-serif" font-size="12.5" fill="#5d5470">Frame</text></svg></div><figcaption>The coupler's outer magnet ring is fixed to the frame. Opposite poles pull the inner ring into four stable positions, 90&deg; apart, where it holds the load with no power. Because the coupler and motor drive the same output, their torques add. Schematic, not to scale.</figcaption></figure>
+        <figure class="mount plot"><img src="assets/mh-torque-map-mtc10.png" alt="Measured torque map of the MTC-10 coupler: motor torque needed to hold each angle from minus 100 to 360 degrees, a repeating wave peaking near plus and minus 13 newton-meters every 90 degrees, with a three-term Fourier fit, R squared 0.938"><figcaption>Measured torque map of the MTC-10 coupler: the motor torque needed to hold each angle, with peaks near 13 N&middot;m every 90&deg;. The controller cancels it with this three-term Fourier fit (R&sup2; = 0.938).</figcaption></figure>
+      </div>
+      <div class="media m-mhgal">
+        <figure class="mount cover"><img src="assets/mh-250-built.jpg" alt="The 250 lb benchtop on an aluminum frame: motor, gear stage, magnetic torque coupler and pulley on parallel shafts"><span class="chip">250 lb Benchtop</span></figure>
+        <figure class="mount"><img src="assets/mh-fea-pulley.jpg" alt="Von Mises stress plot of the pulley, mostly blue with peak stress at the keyway"><span class="chip">Pulley FEA</span></figure>
+        <figure class="mount cover"><img src="assets/mh-field-tree.jpg" alt="The 50 lb field prototype anchored to a tree with carabiners and rope"><span class="chip">Field Prototype</span></figure>
+      </div>
+      <div class="split">
+        <div>
+          <div class="blk"><h4>The problem</h4><p>Rescue teams raise a patient with a 3:1 clutch-pulley system and several haulers. A motorized winch could do the work, but to hold a load it needs either a large motor drawing current the whole time or a brake that can't be backdriven.</p></div>
+          <div class="blk"><h4>The actuator</h4><p>The MC-PEA puts a magnetic torque coupler in parallel with a backdrivable motor and fixes the coupler's outer magnet ring to the frame. The magnets create stable positions at fixed steps. At each one, magnetic force alone holds the load, up to the coupler's peak cogging torque. The motor spends energy only to push the output to the next position, and since nothing locks, the actuator stays backdrivable.</p></div>
+          <div class="blk"><h4>My part</h4>
+            <ul class="reqs">
+              <li><b>Controller.</b> I lead it: the LabVIEW control and test GUI and the control modes behind it, including feedback linearization so the motor helps the coupler step between positions.</li>
+              <li><b>Mechanical design.</b> I contribute CAD and the drawings we send to the machine shop for the current prototype.</li>
+              <li><b>Testing.</b> I write the rig's test procedures: setup, stop rules, load schedules, data logs and the analysis.</li>
+            </ul>
+          </div>
+          <div class="blk"><h4>Deep dive: bringing up the new rig</h4><p>On the high-load rig, a 5 lb hold with impedance damping turned on oscillated at about 10 Hz until it hit the 10 N·m torque limit and the drive shut off. I traced it to the velocity estimate: the firmware treated motor rev/s as degrees per second, so velocity was 360&times; too small, and its sign and delay were unchecked. A damping gain large enough to matter fed the oscillation instead of damping it.</p><p>The same session turned up limit blocks that hold the last command instead of clamping it, and a commutation offset that had been set with only 1 A of phasing current, which I recalibrated at 5 A. Holds now run with damping off until the velocity fix is in.</p></div>
+          <div class="blk"><h4>Now: measuring the motor constant</h4><p>The next step pins down the AK10-9's motor constant and gearbox friction, which the controller uses to turn current into torque. The spec predicts 1.44 N·m/A at the output. Each known load is held twice, once sinking into place and once rising into it. Friction helps the motor in one and fights it in the other, so the average of the two currents cancels friction and half the gap measures it.</p></div>
+        </div>
+        <div class="side">
+          <p class="result">The 250 lb benchtop held a rescue litter with a teammate and weight plates, 290.9 lb in all, before the coupler cogged: 16% over spec. The 50 lb field prototype held 100 lb, twice its rating.</p>
+          <figure class="mount sidefig"><img src="assets/mh-field-hold.jpg" alt="The field prototype strapped to a shelf, holding a stack of weight plates on its rope against a white backdrop"><figcaption>The field prototype holding 100 lb, twice its rating.</figcaption></figure>
+          <h4>Four prototypes so far</h4>
+          <table class="tbl stack">
+            <thead><tr><th>Prototype</th><th>Purpose</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Prototype">Benchtop 1 (50 lb)</td><td data-l="Purpose">Prove the concept; develop the electronics and controller</td><td data-l="Result">Held and hauled 50 lb; raised and lowered on command with jerk under 2 m/s&sup3;</td></tr>
+              <tr><td data-l="Prototype">250 lb benchtop</td><td data-l="Purpose">Show a human-scale load is feasible</td><td data-l="Result">Held a litter with a person and plates, 290.9 lb, before cogging; keyed shafts and machined parts; FEA safety factor 9 at the pulley, 37 at the shaft support</td></tr>
+              <tr><td data-l="Prototype">Field prototype (50 lb)</td><td data-l="Purpose">Anchoring and a failsafe outdoors</td><td data-l="Result">Held 100 lb, twice its rating; four carabiner anchor points; cam-cleat brake on a spring-loaded rail; set up in under 5 minutes</td></tr>
+              <tr><td data-l="Prototype">Current prototype</td><td data-l="Purpose">Take the high-load design into the field</td><td data-l="Result">Built; characterization under way, motor constant first</td></tr>
+            </tbody>
+          </table>
+          <p class="credit">M.S. thesis, University of Utah, Aug. 2025–present, advised by Shad Roundy and Jake Abbott. The MC-PEA is their lab's invention; I contributed to the paper introducing it. MAGHAUL senior design team of seven, 2025–26, finished $855 under its $10,000 budget; I now mentor this year's team.</p>
+          <p class="credit">LabVIEW, SolidWorks and SolidWorks Simulation, Ingenia Everest drive, CubeMars AK10-9, Raspberry Pi</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="band proj" id="ubuild">
+    <div class="wrap">
+      <header class="ph">
+        <h3>U-Build Bionic Knee</h3>
+        <p class="one">An open-source powered knee prosthesis built for under $1,000 in parts. An above-knee amputee walked, stood up from a chair and climbed stairs on it.</p>
+      </header>
+      <dl class="plate" style="--n:5">
+        <div><dt>Parts cost</dt><dd>$966</dd></div>
+        <div><dt>Mass</dt><dd>2.5 kg</dd></div>
+        <div><dt>Torque at 65% effort</dt><dd>75 N·m</dd></div>
+        <div><dt>Gear ratio</dt><dd>260:1</dd></div>
+        <div><dt>Knee range</dt><dd>90°</dd></div>
+      </dl>
+      <div class="media m-ubuild">
+        <figure class="mount"><img src="assets/ubuild-knee.jpg" alt="The U-Build Bionic Knee from front and back, mounted to a pylon and prosthetic foot"></figure>
+        <figure class="mount"><video autoplay muted loop playsinline preload="metadata" poster="assets/ubuild-assembly.jpg" aria-label="Exploded CAD assembly of the knee coming together"><source src="assets/ubuild-assembly.mp4" type="video/mp4"></video><span class="chip">Exploded Assembly</span></figure>
+      </div>
+      <div class="split">
+        <div>
+          <div class="blk"><h4>The problem</h4><p>A passive knee can't add energy, so standing up and climbing stairs fall on the user's hips and back. Commercial powered knees cost $70,000 or more. We aimed for at least 67 N·m of knee torque, about the 2.7 kg of a biological leg, and a parts bill under $1,000.</p></div>
+          <div class="blk"><h4>Drivetrain</h4><p>A Makita XFD11 drill motor and its 65:1 gearbox, plus two added gear stages at 4:1, for 260:1 overall. Simulation picked the ratio for a 123 kg (95th-percentile) user walking. The frame is 3D-printed PLA, so parts are cheap to remake and modify.</p></div>
+          <div class="blk"><h4>Electronics</h4><p>An Adafruit Feather M0 Express, an AS5047U absolute encoder on the knee axis, and a custom ground contact sensor: a hinged plate on a wave spring, read by two linear potentiometers.</p></div>
+          <div class="blk"><h4>Control</h4><p>A stance and swing state machine switched by the ground contact sensor. In stance an impedance controller behaves like a virtual spring; in swing a PID loop tracks an activity-specific knee trajectory. A torque preload at the end of stance takes up gearbox backlash.</p></div>
+        </div>
+        <div class="side">
+          <p class="result">Six people without amputation on a bypass adapter and one above-knee amputee tested level walking, sit-to-stand and a 7-step stair ascent. On the bench it reached 75 N·m at 65% motor effort, about 110 N·m extrapolated to full effort.</p>
+          <div class="chart">
+            <h4>Transmission and fasteners are over half the parts cost</h4>
+            <div class="rows" id="cost"></div>
+            <p class="note" id="costTotal"></p>
+          </div>
+          <p class="credit">HGN Lab for Bionic Engineering, University of Utah, 2024. Team of three with Elise Nielsen and Duncan Stewart-Jackson, mentored by Dante Archangeli. Presented at BMES 2024. <a href="https://ubuildleg.mech.utah.edu/">Build guides</a> and <a href="https://www.nibib.nih.gov/programs/division-interdisciplinary-training-didt/debut/2024-winners">DEBUT 2024 winners</a>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="band proj" id="sralab">
+    <div class="wrap">
+      <header class="ph">
+        <h3>Shirley Ryan AbilityLab internship</h3>
+        <p class="one">A summer 2026 mechatronics research internship in Chicago. I designed the hip joint for a pediatric exoskeleton, ran stability sweeps on powered knees and an ankle, built calibration software for clinicians, and made a writing aid that patients now use.</p>
+      </header>
+      <dl class="plate" style="--n:5">
+        <div><dt>Where</dt><dd>Chicago</dd></div>
+        <div><dt>When</dt><dd>Summer 2026</dd></div>
+        <div><dt>Hip ab/ad range</dt><dd>±30°</dd></div>
+        <div><dt>Stability sweeps</dt><dd>4 configs</dd></div>
+        <div><dt>Writing aids in use</dt><dd>2</dd></div>
+      </dl>
+
+      <section class="sub">
+        <h4 class="st">Pediatric exoskeleton hip joint</h4>
+        <div class="media m-exo">
+          <figure class="mount"><img src="assets/sr-exo-cad.jpg" alt="SolidWorks assembly of the pediatric exoskeleton frame: pelvic band, hip motor modules and thigh cuffs, with a carbon fiber thigh link option on one side"><span class="chip">Frame CAD</span></figure>
+          <figure class="mount cover"><img src="assets/sr-bypass.jpg" alt="An adult wearing the hip bypass: the motor module mounted on an existing hip orthosis with a printed thigh linkage"><span class="chip">Hip Bypass Fit Test</span></figure>
+          <figure class="mount"><img src="assets/sr-infill.jpg" alt="Printed thigh linkage marked 40% infill at both attachment ends and 15% through the middle"><span class="chip">Variable Infill</span></figure>
+        </div>
+        <div class="split">
+          <div>
+            <p class="blk">I designed the hip joint assembly from scratch around four requirements specific to children:</p>
+            <ul class="reqs">
+              <li><b>Low inertia.</b> Keeping distal mass down cuts metabolic cost and makes the device more transparent to the wearer.</li>
+              <li><b>Hip abduction and adduction.</b> ±30° of motion to allow natural pediatric gait.</li>
+              <li><b>Quick fitting.</b> A slotted femoral bracket with indexed holes changes link length without tools, so one frame fits different children with no custom hardware.</li>
+              <li><b>Self-alignment.</b> Passive compliance keeps the robot's joint axis from fighting the child's anatomical hip axis.</li>
+            </ul>
+            <p class="blk">A torsional spring at the ab/ad joint lets the lateral linkage follow the hip and returns it to neutral when unloaded. A 30° hard stop limits abduction to protect the joint and the child.</p>
+          </div>
+          <div>
+            <p class="blk">The frame mounts to the lab's motor module, has adjustable range of motion based on existing orthotic linkages, and offers a carbon fiber thigh link. I also modeled Becker quick-disconnect and knee-linkage parts so the exoskeleton can fit onto orthoses patients already wear.</p>
+            <p class="blk">To test on adults first, I mounted the motor module on an existing hip orthosis and designed printed thigh linkages with and without an ab/ad hinge. They're printed at 40% infill at the attachment points and 15% through the body, so the mounts stay strong while the link stays compliant. The bypass is now in the Ambulation Lab for testing.</p>
+            <p class="credit">SolidWorks, Python, ROS 2, Novanta Everest SDK, CubeMars AKE60-8</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sub">
+        <h4 class="st">Prosthesis stability testing</h4>
+        <p class="blk wide">I wrote a state machine that steps a powered joint's impedance controller through pairs of stiffness k and damping b and records how the joint behaves at each one. I ran it on the Fox knee on a bench supply and on battery, on a hybrid knee, and on a polycentric ankle.</p>
+        <div class="media m-stand">
+          <figure class="mount cover"><img src="assets/sr-knee-stand.jpg" alt="The Fox powered knee prosthesis mounted on a vertical aluminum test stand by a window"><span class="chip">Fox Knee on the Test Stand</span></figure>
+          <figure class="mount cover"><img src="assets/sr-ankle-stand.jpg" alt="The polycentric ankle prosthesis mounted on the test stand with a printed adapter"><span class="chip">Polycentric Ankle</span></figure>
+        </div>
+        <figure class="mount hm"><div class="hsc"><img src="assets/sr-heatmaps.jpg" alt="Three stiffness-by-damping grids. Both Fox knee grids turn from green to yellow and orange above damping of about 0.15; the hybrid knee grid is green throughout except torque limits above stiffness 2"></div><figcaption>One cell per stiffness and damping pair tested, colored by how the joint responded.</figcaption></figure>
+        <div class="split">
+          <div>
+            <ul class="reqs">
+              <li><b>Fox knee:</b> oscillation sets in above b ≈ 0.15 N·m·s/rad across nearly the whole stiffness range. On battery the boundary is the same, plus divergence near 0° at b ≈ 1.0.</li>
+              <li><b>Hybrid knee:</b> no oscillation at any damping tested. Its only limit is torque saturation above k ≈ 2.0.</li>
+              <li><b>Polycentric ankle:</b> less stable at low damping, but an unloaded bench test doesn't represent stance. I modeled a part to attach a damper; the error persisted, and testing is paused.</li>
+            </ul>
+            <p class="blk">I also reverse-engineered the controller's undocumented binary .DAQ logs to analyze the runs, found a ~42 Hz oscillation by FFT, and recommended a Luenberger observer as the longer-term fix for the velocity estimate.</p>
+          </div>
+          <div>
+            <h4>Taming the Fox knee</h4>
+            <table class="tbl stack">
+              <thead><tr><th>Change</th><th>Range</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td data-l="Change">Motor controller frequency</td><td data-l="Range">250 to 750&nbsp;Hz</td><td data-l="Result">No effect</td></tr>
+                <tr><td data-l="Change">Velocity filter gain</td><td data-l="Range">0 to 0.5, cutoff 200&nbsp;Hz</td><td data-l="Result">Oscillation slower and longer at each step</td></tr>
+                <tr><td data-l="Change">Velocity filter cutoff</td><td data-l="Range">40 to 800&nbsp;Hz, gain 0.25</td><td data-l="Result">Persists through 400 Hz; stops at 800 Hz, but the knee misses its target</td></tr>
+              </tbody>
+            </table>
+            <p class="result">A 600 Hz cutoff with gain 0.1 gave the smallest, shortest oscillation.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="pair sub">
+        <section>
+          <h4 class="st">Calibration software for clinicians</h4>
+          <figure class="mount"><img src="assets/sr-gui.jpg" alt="Clinician view of the calibration app: patient file, baseline weight threshold, guided calibration recordings and a live plot of predicted weight against a 15 lb threshold"></figure>
+          <p>An app for a partial weight-bearing sensor worn in a walking boot. The engineer view builds a baseline from trials at known weights and fits the calibration. The clinician view loads a patient, sets a threshold as a share of body weight, runs ten guided recordings (flat, toe, heel, inversion and eversion at 5 and 50 lb), then plots predicted weight live against the threshold. It's finished, and the clinician is presenting it for a Catalyst Grant.</p>
+        </section>
+        <section>
+          <h4 class="st">Forearm writing aid</h4>
+          <div class="wa">
+            <figure class="mount tall"><img src="assets/sr-writer-forearm.jpg" alt="The black forearm writing aid strapped to a patient's forearm, with the hand piece wrapping the palm"><span class="chip">On a Patient's Forearm</span></figure>
+            <figure class="mount"><img src="assets/sr-writer-hand.jpg" alt="A patient's hand holding a pen in the writing aid's marker cuff, with finger loops"><span class="chip">Marker Cuff in Use</span></figure>
+            <figure class="mount cad"><img src="assets/sr-writer-cad.jpg" alt="CAD of the modular writing aid: a purple TPU hand piece with marker cuff on a blue forearm piece"><span class="chip">Modular CAD</span></figure>
+          </div>
+          <p>I adapted the lab's Wanchik writer design to mount on the forearm and split it into modules: an ABS forearm piece, a TPU hand piece, and a TPU marker cuff printed in several sizes. I built one for each of three patients, and two use theirs now.</p>
+        </section>
+      </div>
+      <p class="also"><b>Lab fabrication.</b> I also redesigned the polycentric ankle's small-motor adapter as a clamp that's much easier to assemble (its grip still needs work), set up TPU printing on a Bambu H2C, ran an FDM accuracy assessment (0.33 mm average error), and tested orientations and settings on scaled-down prints of the 14-hour Fox knee cover.</p>
+    </div>
+  </article>
+
+  <article class="band proj" id="jumper">
+    <div class="wrap">
+      <header class="ph">
+        <h3>Five-bar jumping robot</h3>
+        <p class="one">A 100 g underactuated jumper whose ratchet latch stores spring energy at several levels, so it can choose how high to jump. Optimized in simulation to 1.58 m against a 1.25 m target.</p>
+      </header>
+      <dl class="plate" style="--n:5">
+        <div><dt>Mass budget</dt><dd>100 g</dd></div>
+        <div><dt>Simulated jump</dt><dd>1.58 m</dd></div>
+        <div><dt>Stored energy</dt><dd>2.5 J</dd></div>
+        <div><dt>Takeoff speed</dt><dd>5.64 m/s</dd></div>
+        <div><dt>Energy to height</dt><dd>68%</dd></div>
+      </dl>
+      <div class="media m-jump">
+        <figure class="mount"><img src="assets/jumper-cad.jpg" alt="Onshape CAD of the five-bar jumping robot with carbon fiber links and geared hip pivots"><span class="chip">Final CAD</span></figure>
+        <figure class="mount"><img src="assets/jumper-proto.jpg" alt="The passive prototype on a scale reading 58 grams"><span class="chip">Passive Prototype, 58 g</span></figure>
+      </div>
+      <div class="split">
+        <div>
+          <div class="blk"><h4>The problem</h4><p>Rovers slip, sink and stall on steep, broken ground; a jumper clears it, especially in low gravity. Most small jumpers fire one fixed latch, so every jump is the same height.</p></div>
+          <div class="blk"><h4>Direct drive or stored energy</h4><p>Direct drive needed about 4 N·m at 20 rpm. The nearest motor that could do it weighs 280 g, nearly three times the whole robot. So a winding motor charges springs instead, and a servo trips a ratchet and pawl to release them.</p></div>
+          <div class="blk"><h4>Model</h4><p>An energy balance came first and badly overestimated height. We rebuilt it as a 1-DOF Lagrangian stance model with configuration-dependent inertia, takeoff when ground force reaches zero, then ballistic flight, integrated with ode45.</p></div>
+          <div class="blk"><h4>Where the energy went</h4><p>Early linear-spring designs turned only about 30% of their stored energy into height and topped out at 1.04 m. Optimizing 12 design variables across 8 spring layouts (surrogateopt, then patternsearch, 500 evaluations each) moved the springs to the knees as torsional springs, and 68% of the energy now reaches height.</p></div>
+          <div class="blk"><h4>Clutch</h4><p>An HF0306 one-way bearing lets the winding motor go at release, so the spring can't drive it past its rated speed.</p></div>
+          <div class="blk"><h4>Prototype</h4><p>A 58 g passive build with rubber-band springs and steel rods jumps repeatably, raising its center of mass 30 to 35 cm. Next: carbon rods (12 g lighter), torsional springs, bushings at every joint, then the motor, battery and clutch.</p></div>
+        </div>
+        <div class="side">
+          <div class="chart">
+            <h4>Torsional springs at the knees and foot jumped highest</h4>
+            <div class="tgt-lab" style="--t:69.4%"><span></span><span><b>1.25 m target</b></span><span></span></div>
+            <div class="rows tgt" id="springs" style="--t:69.4%"></div>
+            <p class="note">Simulated jump height by spring layout. Config 7, torsional springs at the knees, was chosen. With the winding motor and clutch modeled it reaches 1.58 m.</p>
+          </div>
+          <p class="credit">Advanced Design of Robotics, University of Utah, spring 2026. Two-person team with Vishnu; we shared the mechanism design, simulation, optimization and build.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="band proj" id="elephant">
+    <div class="wrap">
+      <header class="ph">
+        <h3>LED Elephant</h3>
+        <p class="one">An autonomous block-sorting robot for the University of Utah's spring 2025 Mechatronics Competition. It placed 6th of 21 teams, knocked out by the robot that went on to win.</p>
+      </header>
+      <dl class="plate" style="--n:5">
+        <div><dt>Mass</dt><dd>2.49 kg</dd></div>
+        <div><dt>Top speed</dt><dd>70.4 cm/s</dd></div>
+        <div><dt>States</dt><dd>11</dd></div>
+        <div><dt>Build cost</dt><dd>$518.78</dd></div>
+        <div><dt>Finish</dt><dd>6th of 21</dd></div>
+      </dl>
+      <div class="media m-led">
+        <figure class="mount big"><img src="assets/led-render.jpg" alt="SolidWorks render of the pink LED Elephant robot with its upper deck and scoop arm raised"></figure>
+        <figure class="mount sm"><img src="assets/led-collect.jpg" alt="The scoop arm rolling forward over a blue block"><span class="chip">Collect</span></figure>
+        <figure class="mount sm"><img src="assets/led-reject.jpg" alt="The scoop arm rolling backward to flick a block off the dune"><span class="chip">Reject</span></figure>
+        <figure class="mount sm"><img src="assets/led-dump.jpg" alt="The linkage tilting the bin to dump red blocks at the refinery"><span class="chip">Dump</span></figure>
+      </div>
+      <figure class="mount match">
+        <video controls playsinline preload="metadata" poster="assets/led-match.jpg" aria-label="Overhead video of a head-to-head competition round">
+          <source src="assets/led-match.mp4" type="video/mp4">
+        </video>
+        <figcaption>A head-to-head round at the competition. LED Elephant is the pink robot working the far end of the course; the blue robot is the opponent.</figcaption>
+      </figure>
+      <div class="split">
+        <div>
+          <div class="blk"><h4>The task</h4><p>Follow lines to the dune, find blocks, keep the red and blue ones, throw the rest off, and dump the haul at the refinery, all without a human touching the robot.</p></div>
+          <div class="blk"><h4>How it runs</h4><p>An 11-state machine on an Arduino Mega sequences the run: line following on two QTR-8 reflectance arrays, encoder-timed turns at intersections, and Sharp IR rangefinders to find the dune. At each block the upper deck lowers over it, and a color sensor and four Hall effect sensors decide keep or reject. The servo scoop arm rolls forward to collect and backward to flick rejects away. At the refinery a linkage tilts the bin and the blocks slide out.</p></div>
+        </div>
+        <div>
+          <div class="blk"><h4>Sizing the servos</h4><p>Servo stall torque of 0.59 N·m gives 9.8 N at the 60 mm scoop arm and 11.3 N at the 52 mm dump linkage.</p></div>
+          <p class="credit">Team 7.2 with Elena Rubsam, Eli Budzinski and Yoan Rossy, spring 2025. <a href="https://youtu.be/urbA2ZbeJjc">Full match on YouTube</a>.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="band sec more" id="more">
+    <div class="wrap">
+      <h2>Other projects</h2>
+      <div class="row">
+        <div><h3>Polycentric ankle prosthesis</h3><p class="meta">Poster, Utah Biomedical Engineering Conference 2025</p></div>
+        <div><p>A lightweight, compact polycentric ankle prosthesis with semi-active actuation.</p></div>
+      </div>
+      <div class="row">
+        <div><h3>Compliant joints for wearable robots</h3><p class="meta">Notre Dame Wearable Robotics Lab, with BYU's Compliant Mechanisms Research Group</p></div>
+        <div><p>I designed a compliant rolling-contact joint for a knee exoskeleton. I then spent two weeks with BYU's Compliant Mechanisms Research Group on a compliant Archimedean spiral spring for the Open-Source Leg's series elastic actuator, doing the stiffness calculations, a Python compliance model and the prototype CAD.</p></div>
+      </div>
+      <div class="row">
+        <div><h3>Cascaded motor control on a PIC32</h3><p class="meta">ME EN 6240 Advanced Mechatronics, spring 2025</p></div>
+        <div>
+          <p>Current and position control for a brushed DC motor, written in C on an NU32 (PIC32) board. It tracks a cubic trajectory with 0.6&deg; average error.</p>
+          <div class="rv-fig">
+            <ul class="reqs">
+              <li><b>Inner loop.</b> 5 kHz PI current control through a DRV8835 H-bridge, measured by a MAX9918 current sensor.</li>
+              <li><b>Outer loop.</b> 200 Hz PID position control from an encoder read over SPI.</li>
+              <li><b>Timing.</b> Each loop runs in its own timer interrupt.</li>
+              <li><b>Interface.</b> A MATLAB client sets the gains and plots results over UART.</li>
+            </ul>
+            <figure class="mount"><img src="assets/motor-cubic.png" alt="Plot of desired and actual motor angle over 9.5 seconds on a cubic trajectory, nearly overlapping, average error 0.6 degrees"><figcaption>Cubic trajectory, desired vs. actual angle</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="band sec about" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="split">
+      <div>
+        <p class="blk">I'm Eleanor "Teddy" Stevens. I earned my B.S. in Mechanical Engineering with a robotics emphasis at the University of Utah in 2026 and am finishing an M.S. in Robotics there. Most of my work so far has been on prostheses and exoskeletons, across the HGN Lab for Bionic Engineering, Notre Dame's Wearable Robotics Lab and Shirley Ryan AbilityLab.</p>
+        <p class="blk">I'm a generalist: I like owning a system from the linkage and the actuator through the electronics to the controller. I care about robots that are cheap and open enough for people to actually build and use, and I want to design products that make people's lives better, whether they're worn, on a factory floor or walking on two legs.</p>
+        <p class="blk">Outside the lab I co-lead the Backcountry Squatters Club, a 501(c)(3) I registered that runs whitewater rafting and canyoneering trips.</p>
+      </div>
+      <div class="facts">
+        <div><h4>Education</h4><ul><li>M.S. Robotics, University of Utah, 2027</li><li>B.S. Mechanical Engineering, robotics emphasis, University of Utah, 2026</li></ul></div>
+        <div><h4>Award</h4><ul><li>NIH DEBUT 2024, NICHD Rehabilitative and Assistive Technologies Prize ($15,000)</li></ul></div>
+        <div><h4>Talks and posters</h4><ul><li>BMES 2024: U-Build Bionic Knee</li><li>UBEC 2025: polycentric ankle prosthesis</li><li>ACCESS 2023: Building Bionics, From Dream to Reality</li></ul></div>
+      </div>
+    </div>
+    <div class="skills">
+      <div><h4>Mechanical design</h4><p>SolidWorks, Onshape, machine-shop drawings, linkage synthesis, compliant mechanisms, FEA, variable-infill 3D printing in PLA, ABS, PETG-CF, TPU and Onyx, waterjet carbon fiber</p></div>
+      <div><h4>Mechatronics</h4><p>Arduino, PIC32, Portenta H7, Novanta Everest drives and SDK, CubeMars actuators, motor drivers, encoders, current and force sensing</p></div>
+      <div><h4>Controls</h4><p>Impedance control, PID, finite state machines, trajectory tracking, filter and observer design, convex optimization</p></div>
+      <div><h4>Software</h4><p>LabVIEW, MATLAB, Python, ROS 2, PySide6, embedded C, dynamic simulation and design optimization</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm looking for full-time work on actuator, controls and mechatronics teams in assistive, industrial and humanoid robotics, starting between spring and the end of summer 2027.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:eleanor.stevens003@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/eleanor-rose-stevens-uofu/">LinkedIn</a>
+      <a class="btn ghost" href="resume.pdf">Resume</a>
+    </div>
+  </div>
+</section>
+<footer class="foot"><span>Eleanor "Teddy" Stevens, Salt Lake City</span><a href="#top">Back to top</a></footer>
+
+<script>
+{
+  const money = v => '$' + v.toFixed(2);
+  const cost = [
+    ['Transmission parts', 291.45, true],
+    ['Fasteners', 240.10, true],
+    ['Prosthetic parts', 198.90, false],
+    ['Electronic parts', 161.85, false],
+    ['Raw materials', 73.20, false]
+  ];
+  const total = cost.reduce((s, c) => s + c[1], 0);
+  const maxC = Math.max(...cost.map(c => c[1]));
+  document.getElementById('cost').innerHTML = cost.map(([l, v, hi]) =>
+    `<div class="r${hi ? ' hi' : ''}"><span class="lab">${l}</span><span class="trk"><span class="fill" style="display:block;width:${(v / maxC * 100).toFixed(1)}%"></span></span><span class="val">${Math.round(v / total * 100)}%</span></div>`).join('');
+  document.getElementById('costTotal').textContent = 'Share of the ' + money(total) + ' parts bill, by system.';
+
+  const springs = [
+    ['1 Linear, knee to knee', 0.69], ['2 Linear, top to foot', 0.56], ['3 Linear, hip to far knee', 0.58],
+    ['4 Linear, hips to foot', 1.35], ['5 Linear, top to knees', 0.52], ['6 Torsional at hips', 1.11],
+    ['7 Torsional at knees', 1.53, true], ['8 Torsional at foot', 1.65]
+  ];
+  const scale = 1.8;
+  document.getElementById('springs').innerHTML = springs.map(([l, v, hi]) =>
+    `<div class="r${hi ? ' hi' : ''}"><span class="lab">${l}</span><span class="trk"><span class="fill" style="display:block;width:${(v / scale * 100).toFixed(1)}%"></span></span><span class="val">${v.toFixed(2)} m</span></div>`).join('');
+
+  const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => document.querySelectorAll('video').forEach(v => { if (rm.matches) { v.pause(); v.controls = true; } });
+  still();
+  rm.addEventListener?.('change', still);
+}
+</script>
+</body>
+</html>
